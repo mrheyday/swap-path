@@ -15,7 +15,6 @@ dotenvy = "0.15.7"
 eyre = "0.6.12"
 petgraph = { version = "0.8.2", features = ["rayon", "serde-1"] }
 regex = "1.11.1"
-revm = "25.0.0"
 serde = "1.0.219"
 serde_json = "1.0.140"
 sha2 = "0.10.9"
@@ -27,21 +26,16 @@ toml = "0.8.23"
 tracing = "0.1.41"
 typetag = "0.2.20"
 
-alloy-reth-provider = { git = "https://github.com/cakevm/alloy-reth-provider", rev = "549517b" }
-
-# alloy
-alloy-evm = "0.10.0"
-alloy-primitives = { version = "1.2.0", features = ["getrandom"] }
-alloy-sol-types = "1.2.0"
-alloy-transport = "1.0.12"
-
-# required for alloy-reth-provider
-alloy-provider = { version = "1.0.12", features = ["pubsub"] }
-alloy-rpc-client = { version = "1.0.12", features = ["pubsub"] }
-
-# reth
-reth-errors = { git = "https://github.com/paradigmxyz/reth", rev = "55fdebd" }
-reth-revm = { git = "https://github.com/paradigmxyz/reth", rev = "55fdebd" }
+# alloy / revm — bumped for mev-arbitrum workspace compatibility
+# (revm 38, alloy-primitives 1.x). The reth git deps (reth-errors,
+# reth-revm) and alloy-reth-provider were dropped: db_error.rs no longer
+# wraps reth's ProviderError — FluxDBError is now a self-contained revm
+# DBErrorMarker. AlloyDB is revm-native in revm 38 (`alloydb` feature).
+revm = "38"
+alloy-evm = "0.34"
+alloy-primitives = { version = "1", features = ["getrandom"] }
+alloy-sol-types = "1"
+alloy-transport = "1"
 
 [dev-dependencies]
 lazy_static = "1.5.0"
